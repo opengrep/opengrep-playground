@@ -1,7 +1,7 @@
 {
   "name": "opengrep-playground",
   "productName": "opengrep-playground",
-  "version": "2026.11.0",
+  "version": "2026.12.0",
   "opengrepVersion": "1.33.0",
   "description": "Opengrep Playground Editor",
   "main": ".vite/build/main.cjs",
@@ -32,7 +32,7 @@
     "@vitejs/plugin-vue": "6.0.3",
     "electron": "44.10.1",
     "sass-embedded": "1.97.2",
-    "vite": "8.3.4"
+    "vite": "8.3.7"
   },
   "keywords": [],
   "license": "MIT",
@@ -47,9 +47,9 @@
     "vue": "3.5.43"
   },
   "overrides": {
-    "tar": "7.5.22",
+    "tar": "8.0.2",
     "tmp": "0.2.7",
-    "dompurify": "3.4.17",
+    "dompurify": "3.5.0",
     "@xmldom/xmldom": "0.8.15",
     "postcss": "8.5.26",
     "nanoid": "3.3.18",
@@ -57,6 +57,15 @@
     "brace-expansion@1": "1.1.21",
     "source-map-js": "1.2.2",
     "undici@6": "6.29.1",
-    "undici@7": "7.30.1"
+    "undici@7": "7.30.1",
+    "cross-spawn@6": "6.0.8",
+    "cross-spawn@7": "7.1.1",
+    "glob@13": "14.0.6",
+    "minimatch@10": "11.0.10",
+    "minimatch@11": "11.0.10",
+    "semver@5": "5.7.3",
+    "semver@7": "7.8.6",
+    "ws": "8.23.0",
+    "node-gyp": "13.2.0"
   }
 }
