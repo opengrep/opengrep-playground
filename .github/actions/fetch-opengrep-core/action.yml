@@ -1,6 +1,6 @@
 name: Fetch opengrep-core
 description: >
-  Download opengrep-core from the opengrep/opengrep release whose tag matches
+  Download the opengrep binary from the opengrep/opengrep release whose tag matches
   opengrepVersion in package.json, and place it in bin/<platform> as
   opengrep-cli.
 
@@ -14,11 +14,11 @@ runs:
         GH_TOKEN: ${{ github.token }}
       run: |
         $tag = 'v' + (Get-Content package.json -Raw | ConvertFrom-Json).opengrepVersion
-        $asset = 'opengrep-core_windows_x86.zip'
+        $asset = 'opengrep_windows_x86.zip'
         gh release download $tag -R opengrep/opengrep -p $asset -D $env:RUNNER_TEMP
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         Expand-Archive -Path (Join-Path $env:RUNNER_TEMP $asset) -DestinationPath bin/windows
-        Move-Item bin/windows/opengrep-core.exe bin/windows/opengrep-cli.exe
+        Move-Item bin/windows/opengrep.exe bin/windows/opengrep-cli.exe
 
     - name: Fetch opengrep-core (macOS, Linux)
       if: runner.os != 'Windows'
@@ -27,15 +27,14 @@ runs:
         GH_TOKEN: ${{ github.token }}
       run: |
         case "$RUNNER_OS" in
-          macOS) dir=bin/macos; asset=opengrep-core_osx_aarch64.tar.gz ;;
-          Linux) dir=bin/linux; asset=opengrep-core_linux_x86.tar.gz ;;
+          macOS) dir=bin/macos; asset=opengrep_osx_arm64 ;;
+          Linux) dir=bin/linux; asset=opengrep_linux_x86 ;;
           *) echo "::error::Unsupported runner OS: $RUNNER_OS"; exit 1 ;;
         esac
         tag="v$(jq -r .opengrepVersion package.json)"
         gh release download "$tag" -R opengrep/opengrep -p "$asset" -D "$RUNNER_TEMP"
         mkdir -p "$dir"
-        tar -xzf "$RUNNER_TEMP/$asset" -C "$dir"
-        mv "$dir/opengrep-core" "$dir/opengrep-cli"
+        install -m 755 "$RUNNER_TEMP/$asset" "$dir/opengrep-cli"
 
     - name: Fetch opengrep licence
       shell: bash
@@ -47,7 +46,7 @@ runs:
         gh api "repos/opengrep/opengrep/contents/LICENSE?ref=$tag" \
           -H 'Accept: application/vnd.github.raw' > bin/LICENSE-opengrep.txt
         cat > bin/NOTICE-opengrep.txt <<EOF
-        This application bundles opengrep-core $tag (as opengrep-cli) from
+        This application bundles opengrep $tag (as opengrep-cli) from
         Opengrep, licensed under the GNU Lesser General Public License v2.1.
         See LICENSE-opengrep.txt for the licence text.
 

@@ -2,7 +2,7 @@
   "name": "opengrep-playground",
   "productName": "opengrep-playground",
   "version": "2026.12.0",
-  "opengrepVersion": "1.33.0",
+  "opengrepVersion": "2.2.0",
   "description": "Opengrep Playground Editor",
   "main": ".vite/build/main.cjs",
   "engines": {
