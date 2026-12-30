@@ -47,7 +47,7 @@
     "vue": "3.5.43"
   },
   "overrides": {
-    "tar": "8.0.2",
+    "tar": "8.2.3",
     "tmp": "0.2.7",
     "dompurify": "3.5.0",
     "@xmldom/xmldom": "0.8.15",
@@ -61,8 +61,8 @@
     "cross-spawn@6": "6.0.8",
     "cross-spawn@7": "7.1.1",
     "glob@13": "14.0.6",
-    "minimatch@10": "11.0.10",
-    "minimatch@11": "11.0.10",
+    "minimatch@10": "11.0.30",
+    "minimatch@11": "11.0.30",
     "semver@5": "5.7.3",
     "semver@7": "7.8.6",
     "ws": "8.23.0",
